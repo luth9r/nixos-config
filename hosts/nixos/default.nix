@@ -1,4 +1,4 @@
-{ pkgs, vars, ... }:
+{ pkgs, inputs, vars, ... }:
 
 {
   imports = [
@@ -8,9 +8,14 @@
 
   networking.hostName = vars.hostname;
 
-  # Host-specific system packages
+  # Dual-boot / hardware clock in local time
+  time.hardwareClockInLocalTime = true;
+
+  # Host-specific & Antigravity system packages
   environment.systemPackages = with pkgs; [
-    firefox
     micro
+    inputs.antigravity-nix.packages.x86_64-linux.default
+    inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-ide
+    inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-cli
   ];
 }

@@ -1,0 +1,91 @@
+/* Default Minimalist Dark Theme for Pear Desktop / YouTube Music (Replaced dynamically by Matugen) */
+:root,
+html,
+body,
+ytmusic-app {
+  --ytmusic-color-blackpure: #0c0e14 !important;
+  --ytmusic-color-black1: #11131a !important;
+  --ytmusic-color-black2: #151821 !important;
+  --ytmusic-color-black3: #222634 !important;
+  --ytmusic-color-black4: #0c0e14 !important;
+
+  --ytmusic-brand-background-solid: #0c0e14 !important;
+  --ytmusic-general-background-a: #0c0e14 !important;
+  --ytmusic-general-background-b: #11131a !important;
+  --ytmusic-general-background-c: #151821 !important;
+  --ytmusic-background: #0c0e14 !important;
+
+  --yt-spec-base-background: #0c0e14 !important;
+  --yt-spec-raised-background: #11131a !important;
+  --yt-spec-menu-background: #151821 !important;
+  --yt-spec-brand-background-primary: #0c0e14 !important;
+  --yt-spec-brand-background-solid: #0c0e14 !important;
+  --yt-spec-general-background-a: #0c0e14 !important;
+  --yt-spec-general-background-b: #11131a !important;
+  --yt-spec-general-background-c: #151821 !important;
+  --yt-spec-10-percent-layer: #222634 !important;
+
+  --ytmusic-nav-bar: #0c0e14 !important;
+  --ytmusic-player-bar-background: #11131a !important;
+  --ytmusic-search-background: #151821 !important;
+  --ytmusic-menu-item-hover-background-color: #222634 !important;
+
+  --ytmusic-text-primary: #cdd6f4 !important;
+  --ytmusic-text-secondary: #7f849c !important;
+  --ytmusic-color-white1: #cdd6f4 !important;
+  --yt-spec-text-primary: #cdd6f4 !important;
+  --yt-spec-text-secondary: #7f849c !important;
+
+  --ytmusic-static-brand-red: #89b4fa !important;
+  --yt-spec-static-brand-red: #89b4fa !important;
+  --yt-spec-call-to-action: #89b4fa !important;
+  --ytmusic-setting-item-toggle-active: #89b4fa !important;
+  --ytmusic-play-button-guide-color: #89b4fa !important;
+}
+
+html,
+body,
+ytmusic-app,
+ytmusic-app-layout,
+#content.ytmusic-app,
+ytmusic-browse-response,
+ytmusic-search-page {
+  background-color: #0c0e14 !important;
+  color: #cdd6f4 !important;
+}
+
+#background.ytmusic-app-layout,
+ytmusic-fullbleed-thumbnail-renderer,
+.image.ytmusic-fullbleed-thumbnail-renderer {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(137, 180, 250, 0.14) 0%,
+    #0c0e14 75%
+  ) !important;
+  opacity: 1 !important;
+}
+
+.image.ytmusic-fullbleed-thumbnail-renderer {
+  display: none !important;
+}
+
+ytmusic-nav-bar,
+ytmusic-guide-renderer,
+#nav-bar-background.ytmusic-app-layout,
+#mini-guide-background.ytmusic-app-layout,
+#guide-wrapper.ytmusic-app-layout {
+  background: #0c0e14 !important;
+  border-color: #222634 !important;
+}
+
+ytmusic-player-bar,
+#player-bar-background.ytmusic-app-layout {
+  background: #11131a !important;
+  border-top: 1px solid #222634 !important;
+}
+
+#primaryProgress.tp-yt-paper-progress,
+.slider-knob-inner.tp-yt-paper-slider,
+#sliderBar #primaryProgress.tp-yt-paper-progress {
+  background-color: #89b4fa !important;
+}

@@ -14,6 +14,11 @@
         };
       };
     };
+    direnv = {
+      enable = true;
+      enableFishIntegration = true;
+      nix-direnv.enable = true;
+    };
     fzf.enable = true;
     zoxide.enable = true;
     bat.enable = true;
@@ -31,11 +36,12 @@
   home.packages = with pkgs; [
     python3
     fastfetch
+    cava
+    pipes-rs
     ripgrep
     fd
     jq
     socat
-    ffmpeg
     imagemagick
     lazygit
     kdePackages.dolphin
@@ -55,4 +61,5 @@
 
   xdg.configFile."fastfetch/config.jsonc".source = ./fastfetch/config.jsonc;
   xdg.configFile."fastfetch/logo.txt".source = ./fastfetch/logo.txt;
+  xdg.configFile."cava/config_default".source = ./cava_config;
 }

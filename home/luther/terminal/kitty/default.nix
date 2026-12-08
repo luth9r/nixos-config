@@ -26,7 +26,7 @@ in
     kitty
   ];
 
-  # Link configuration files into ~/.config/kitty
+  # Link configuration and fallback colors into ~/.config/kitty
   xdg.configFile."kitty/kitty.conf".source = configuredConfig;
-  xdg.configFile."kitty/colors.conf".source = configuredColors;
+  xdg.configFile."kitty/colors_default.conf".source = configuredColors;
 }

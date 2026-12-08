@@ -7,11 +7,14 @@
       set -g fish_greeting ""
 
       # Flake path configured directly from vars.nix
-      set -l configured_flake "$HOME/${vars.flakeDir or "nixos-config"}"
+      set -l configured_flake "$HOME/${vars.flakeDir or "Projects/nixos-config"}"
 
       if test -d "$configured_flake"
         set -gx FLAKE "$configured_flake"
         set -gx NH_FLAKE "$configured_flake"
+      else if test -d "$HOME/Projects/nixos-config"
+        set -gx FLAKE "$HOME/Projects/nixos-config"
+        set -gx NH_FLAKE "$HOME/Projects/nixos-config"
       else if test -d "$HOME/nixos-config"
         set -gx FLAKE "$HOME/nixos-config"
         set -gx NH_FLAKE "$HOME/nixos-config"
@@ -32,11 +35,9 @@
           set -l target (bash "$script")
           if test -n "$target"
             if test -z (commandline)
-              # Open directly in system default app / editor
               xdg-open "$target" >/dev/null 2>&1 &
               disown
             else
-              # If user already typed something in terminal, insert path
               commandline -i (string escape "$target")
             end
           end
@@ -51,11 +52,9 @@
           set -l target (bash "$script")
           if test -n "$target"
             if test -z (commandline)
-              # Open directly in system default app / editor
               xdg-open "$target" >/dev/null 2>&1 &
               disown
             else
-              # If user already typed something in terminal, insert path
               commandline -i (string escape "$target")
             end
           end
@@ -106,11 +105,13 @@
     '';
 
     shellAliases = {
-      # Modern NixOS nh shortcuts (fully dynamic for any user)
+      # Modern NixOS nh shortcuts (monorepo workflow)
       nr = "nh os switch";
+      rebuild = "nh os switch";
       nrt = "nh os test";
       nrb = "nh os boot";
-      nfu = "nix flake update $FLAKE";
+      nfu = "nix flake update --flake $FLAKE";
+      nz = "nix flake update zap --flake $FLAKE && nh os switch";
 
       # Standalone search aliases
       search = "~/.config/hypr/scripts/search.sh";
@@ -139,7 +140,7 @@
       gp = "git push";
       gl = "git log --oneline --graph";
 
-      # Quick wallpaper switcher
+      # Quick wallpaper & palette switcher
       chwall = "~/.config/hypr/scripts/change-wall.sh";
     };
   };

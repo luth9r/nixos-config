@@ -37,13 +37,10 @@ let
 in
 {
   home.packages = with pkgs; [
-    hyprpaper
-    awww
     hyprlock
     hypridle
     grim
     slurp
-    swappy
     wl-clipboard
     cliphist
     pamixer
@@ -88,14 +85,14 @@ in
   xdg.configFile."hypr/monitors.lua".source = ./lua/monitors.lua;
   xdg.configFile."hypr/env.lua".source = ./lua/env.lua;
   xdg.configFile."hypr/general.lua".source = ./lua/general.lua;
-  xdg.configFile."hypr/colors.lua".source = configuredColors;
   xdg.configFile."hypr/decoration.lua".source = ./lua/decoration.lua;
   xdg.configFile."hypr/animations.lua".source = ./lua/animations.lua;
   xdg.configFile."hypr/keybinds.lua".source = ./lua/keybinds.lua;
   xdg.configFile."hypr/rules.lua".source = ./lua/rules.lua;
   xdg.configFile."hypr/autostart.lua".source = configuredAutostart;
 
-  # Hyprlock and Hypridle configs
-  xdg.configFile."hypr/hyprlock.conf".source = configuredHyprlock;
+  # Default fallback templates (copied as writable files so Matugen can update them dynamically)
+  xdg.configFile."hypr/colors_default.lua".source = configuredColors;
+  xdg.configFile."hypr/hyprlock_default.conf".source = configuredHyprlock;
   xdg.configFile."hypr/hypridle.conf".source = ./hypridle.conf;
 }

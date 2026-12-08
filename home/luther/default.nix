@@ -12,6 +12,7 @@
     ./media/shell/tools.nix
     ./themes
     ./media
+    ./apps
   ];
 
   # User information parameterized from vars.nix
@@ -40,26 +41,26 @@
         "application/x-yaml" = [ "code.desktop" "micro.desktop" ];
         "application/x-shellscript" = [ "code.desktop" "micro.desktop" ];
         "application/xml" = [ "code.desktop" ];
-        "text/html" = [ "firefox.desktop" ];
+        "text/html" = [ "floorp.desktop" ];
 
         # Images
-        "image/png" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/jpeg" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/gif" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/webp" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/svg+xml" = [ "org.gnome.Loupe.desktop" "firefox.desktop" ];
+        "image/png" = [ "org.gnome.Loupe.desktop" ];
+        "image/jpeg" = [ "org.gnome.Loupe.desktop" ];
+        "image/gif" = [ "org.gnome.Loupe.desktop" ];
+        "image/webp" = [ "org.gnome.Loupe.desktop" ];
+        "image/svg+xml" = [ "org.gnome.Loupe.desktop" "floorp.desktop" ];
 
         # Video & Audio
-        "video/mp4" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "video/x-matroska" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "video/webm" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/mpeg" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/flac" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/ogg" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/wav" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
+        "video/mp4" = [ "mpv.desktop" ];
+        "video/x-matroska" = [ "mpv.desktop" ];
+        "video/webm" = [ "mpv.desktop" ];
+        "audio/mpeg" = [ "mpv.desktop" ];
+        "audio/flac" = [ "mpv.desktop" ];
+        "audio/ogg" = [ "mpv.desktop" ];
+        "audio/wav" = [ "mpv.desktop" ];
 
         # Documents & PDFs
-        "application/pdf" = [ "firefox.desktop" ];
+        "application/pdf" = [ "floorp.desktop" ];
 
         # Archives
         "application/zip" = [ "org.kde.ark.desktop" ];
@@ -71,11 +72,13 @@
         "application/x-xz" = [ "org.kde.ark.desktop" ];
         "application/x-rar" = [ "org.kde.ark.desktop" ];
 
-        # Web Links & Terminal
-        "x-scheme-handler/http" = [ "firefox.desktop" ];
-        "x-scheme-handler/https" = [ "firefox.desktop" ];
-        "x-scheme-handler/about" = [ "firefox.desktop" ];
-        "x-scheme-handler/unknown" = [ "firefox.desktop" ];
+        # Web Links, Mail & Terminal
+        "x-scheme-handler/http" = [ "floorp.desktop" ];
+        "x-scheme-handler/https" = [ "floorp.desktop" ];
+        "x-scheme-handler/about" = [ "floorp.desktop" ];
+        "x-scheme-handler/unknown" = [ "floorp.desktop" ];
+        "x-scheme-handler/mailto" = [ "thunderbird.desktop" ];
+        "message/rfc822" = [ "thunderbird.desktop" ];
         "x-scheme-handler/terminal" = [ "kitty.desktop" ];
       };
 
@@ -88,23 +91,23 @@
         "application/x-shellscript" = [ "code.desktop" "micro.desktop" ];
 
         # Images
-        "image/png" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/jpeg" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/gif" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/webp" = [ "org.gnome.Loupe.desktop" "io.github.celluloid_player.Celluloid.desktop" ];
-        "image/svg+xml" = [ "org.gnome.Loupe.desktop" "firefox.desktop" ];
+        "image/png" = [ "org.gnome.Loupe.desktop" ];
+        "image/jpeg" = [ "org.gnome.Loupe.desktop" ];
+        "image/gif" = [ "org.gnome.Loupe.desktop" ];
+        "image/webp" = [ "org.gnome.Loupe.desktop" ];
+        "image/svg+xml" = [ "org.gnome.Loupe.desktop" "floorp.desktop" ];
 
         # Video & Audio
-        "video/mp4" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "video/x-matroska" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "video/webm" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/mpeg" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/flac" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/ogg" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
-        "audio/wav" = [ "io.github.celluloid_player.Celluloid.desktop" "mpv.desktop" "vlc.desktop" ];
+        "video/mp4" = [ "mpv.desktop" ];
+        "video/x-matroska" = [ "mpv.desktop" ];
+        "video/webm" = [ "mpv.desktop" ];
+        "audio/mpeg" = [ "mpv.desktop" ];
+        "audio/flac" = [ "mpv.desktop" ];
+        "audio/ogg" = [ "mpv.desktop" ];
+        "audio/wav" = [ "mpv.desktop" ];
 
         # Documents & PDFs
-        "application/pdf" = [ "firefox.desktop" ];
+        "application/pdf" = [ "floorp.desktop" ];
 
         # Archives
         "application/zip" = [ "org.kde.ark.desktop" ];

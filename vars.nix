@@ -1,11 +1,11 @@
 # Centralized User & Rice Configuration Variables
-# Edit this file to customize your identity, preferences, and rice settings for any machine/user.
+# Edit this file to customize your identity, preferences, and rice settings.
 
 {
   # User Profile & Identity
   username = "luther";                  # System user account name
-  name = "Your Name";                   # Display name / Git author name
-  email = "your-email@example.com";     # Git email & notification address
+  name = "luth9r";                      # Display name / Git author name
+  email = "dzadan73@gmail.com";         # Git email & notification address
   hostname = "nixos";                   # Hostname of the system
 
   # Desktop Environment Preferences
@@ -13,10 +13,10 @@
   shell = "fish";
   editor = "code";
   fileManager = "dolphin";
-  browser = "firefox";
+  browser = "floorp";
 
-  # Relative path to your dotfiles flake directory inside $HOME (default: "nixos-config")
-  flakeDir = "nixos-config";
+  # Relative path to your dotfiles flake directory inside $HOME
+  flakeDir = "Projects/nixos-config";
 
   # Device form-factor: set to false to hide battery indicator on desktop
   isLaptop = true;
@@ -52,11 +52,11 @@
   dwindlePreserveSplit = true;          # true = preserve split layout on window close
   initialWorkspaceTracking = 1;         # 1 = spawn new apps on the workspace where they were launched
 
-  # Rice & Theme Options
+  # Minimalist Rice & Theme Options (Thin 1px borders, subtle 6px rounding)
   font = "JetBrainsMono Nerd Font";
   fontSize = 12;
-  rounding = 10;
-  borderSize = 2;
+  rounding = 6;
+  borderSize = 1;
   gapsIn = 4;
   gapsOut = 8;
   gtkTheme = "adw-gtk3-dark";
@@ -65,24 +65,24 @@
   cursorSize = 24;
   qtScale = "1.25";                     # Global scale factor for Qt/KDE applications (1.0 = 100%, 1.25 = 125%, 1.5 = 150%)
 
-  # Centralized Color Palette (Ultra-Muted Monochrome with Desaturated Accents)
-  colorBg = "#0a0a0a";                  # Main background
-  colorBgAlt = "#1a1a1a";               # Card / container background
-  colorSurface = "#121218";             # Input field / surface background
-  colorBorder = "#282828";              # Inactive border
-  colorBorderActive1 = "#ffffff";       # Active border gradient start
-  colorBorderActive2 = "#888888";       # Active border gradient end
-  colorFg = "#e0e0e0";                  # Foreground / main text
-  colorFgMuted = "#888888";             # Muted / secondary text
-  colorAccent = "#ffffff";              # Primary accent
-  colorAccentFg = "#0a0a0a";            # Accent foreground
+  # Default / Fallback Color Palette (Dynamically overridden by Matugen on wallpaper change)
+  colorBg = "#0c0e14";                  # Main background
+  colorBgAlt = "#151821";               # Card / container background
+  colorSurface = "#11131a";             # Input field / surface background
+  colorBorder = "#222634";              # Inactive border
+  colorBorderActive1 = "#89b4fa";       # Active border gradient start
+  colorBorderActive2 = "#585b70";       # Active border gradient end
+  colorFg = "#cdd6f4";                  # Foreground / main text
+  colorFgMuted = "#7f849c";             # Muted / secondary text
+  colorAccent = "#89b4fa";              # Primary accent
+  colorAccentFg = "#0c0e14";            # Accent foreground
 
-  # Muted Desaturated Syntax Accents (Low saturation, blends seamlessly into monochrome)
-  colorRed = "#b86868";                 # Muted dust red (Errors, deletions)
-  colorGreen = "#7a9a7a";               # Muted sage green (Success, additions)
-  colorYellow = "#b89b68";              # Muted sand yellow (Warnings)
-  colorBlue = "#6d8699";                # Muted slate blue (Directories, info)
-  colorMagenta = "#9e7e9e";             # Muted lavender mauve (Keywords)
-  colorCyan = "#6b9696";                # Muted pebble teal (Paths, quotes)
-  colorWarning = "#b86868";             # Warning / error color
+  # Muted Desaturated Syntax Accents
+  colorRed = "#f38ba8";                 # Red (Errors, deletions)
+  colorGreen = "#a6e3a1";               # Green (Success, additions)
+  colorYellow = "#f9e2af";              # Yellow (Warnings)
+  colorBlue = "#89b4fa";                # Blue (Directories, info)
+  colorMagenta = "#cba6f7";             # Magenta (Keywords)
+  colorCyan = "#94e2d5";                # Cyan (Paths, quotes)
+  colorWarning = "#f38ba8";             # Warning / error color
 }

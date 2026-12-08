@@ -15,10 +15,9 @@ hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_SCALE_FACTOR", tostring(qt_scale))
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 
--- Cursor & Hybrid GPU Hardware Cursor Fix
+-- Cursor Size Configuration
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("WLR_NO_HARDWARE_CURSORS", "1")
 
 -- Electron / Chromium / Firefox Wayland Flags
 hl.env("NIXOS_OZONE_WL", "1")

@@ -6,6 +6,9 @@
   "logo": {
     "type": "file",
     "source": "~/.config/fastfetch/logo.txt",
+    "color": {
+      "1": "blue"
+    },
     "padding": {
       "top": 0,
       "left": 1,
@@ -13,48 +16,43 @@
     }
   },
   "display": {
-    "separator": " 󰄾 "
+    "separator": " 󰄾 ",
+    "color": {
+      "keys": "blue",
+      "title": "cyan"
+    }
   },
   "modules": [
     "title",
     "separator",
     {
       "type": "os",
-      "key": "󱄅 os"
+      "key": "󱄅 os  "
     },
     {
       "type": "kernel",
-      "key": "󰌽 ker"
-    },
-    {
-      "type": "uptime",
-      "key": "󱑂 up"
-    },
-    {
-      "type": "shell",
-      "key": "󰞷 sh"
+      "key": "󰌽 ker "
     },
     {
       "type": "wm",
-      "key": "󱂬 wm"
+      "key": "󱂬 wm  "
     },
     {
-      "type": "terminal",
-      "key": "󰞷 term"
+      "type": "shell",
+      "key": "󰞷 sh  "
     },
     {
       "type": "cpu",
-      "key": "󰍛 cpu"
-    },
-    {
-      "type": "gpu",
-      "key": "󰍛 gpu"
+      "key": "󰍛 cpu "
     },
     {
       "type": "memory",
-      "key": "󰘚 mem"
+      "key": "󰘚 ram "
     },
     "break",
-    "colors"
+    {
+      "type": "colors",
+      "symbol": "circle"
+    }
   ]
 }

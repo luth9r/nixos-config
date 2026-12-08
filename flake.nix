@@ -1,5 +1,5 @@
 {
-  description = "Modular and reusable NixOS + Home Manager Flake with Hyprland (Lua) & dynamic theming";
+  description = "Unified Minimalist NixOS & Home Manager Monorepo (Hyprland Lua, Wayle, Matugen, Zap)";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -11,21 +11,27 @@
       url = "github:luth9r/zap";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, zap, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, zap, antigravity-nix, nix-flatpak, ... }@inputs:
     let
       system = "x86_64-linux";
       vars = import ./vars.nix;
-      pkgs = nixpkgs.legacyPackages.${system};
     in {
-      # Standalone NixOS config (uses default vars.nix — for CI / quick testing)
       nixosConfigurations = {
         ${vars.hostname} = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs vars; };
           modules = [
             ./hosts/nixos
+            nix-flatpak.nixosModules.nix-flatpak
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -41,11 +47,9 @@
         };
       };
 
-      # Reusable modules for private flakes
-      # Usage: inputs.dotfiles.nixosModules.default
+      # Reusable modules for external/secondary hosts if ever needed
       nixosModules.default = import ./hosts/common;
 
-      # Usage: inputs.nixosConfig.homeManagerModules.default
       homeManagerModules.default = { ... }: {
         imports = [
           zap.homeManagerModules.default

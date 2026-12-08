@@ -1,6 +1,5 @@
 /**
  * Window Switcher Grid Theme with Live Previews for Rofi
- * Matches wallpaper picker style with cards and large previews
  */
 
 @import "colors.rasi"
@@ -16,19 +15,19 @@ configuration {
 }
 
 window {
-    height: 540px;
-    width: 820px;
-    border: 2px solid;
+    height: 520px;
+    width: 800px;
+    border: 1px solid;
     border-color: @border-col;
-    border-radius: 16px;
+    border-radius: 6px;
     background-color: @bg;
-    padding: 20px;
+    padding: 16px;
 }
 
 mainbox {
     background-color: transparent;
     children: [ inputbar, listview ];
-    spacing: 16px;
+    spacing: 14px;
 }
 
 inputbar {
@@ -36,8 +35,8 @@ inputbar {
     background-color: @bg-alt;
     border: 1px solid;
     border-color: @border-col;
-    border-radius: 10px;
-    padding: 10px 16px;
+    border-radius: 6px;
+    padding: 8px 14px;
 }
 
 prompt {
@@ -58,7 +57,7 @@ listview {
     background-color: transparent;
     columns: 3;
     lines: 2;
-    spacing: 14px;
+    spacing: 12px;
     cycle: true;
     dynamic: true;
     layout: vertical;
@@ -70,10 +69,10 @@ listview {
 element {
     background-color: @bg-alt;
     text-color: @fg;
-    border-radius: 12px;
+    border-radius: 6px;
     border: 1px solid;
     border-color: transparent;
-    padding: 12px;
+    padding: 10px;
     orientation: vertical;
     spacing: 8px;
     cursor: pointer;
@@ -85,7 +84,7 @@ element-icon {
     vertical-align: 0.5;
     background-color: transparent;
     cursor: pointer;
-    border-radius: 8px;
+    border-radius: 4px;
 }
 
 element-text {
@@ -100,13 +99,13 @@ element-text {
 element selected.normal {
     background-color: @bg-alt;
     text-color: @accent;
-    border: 2px solid;
+    border: 1px solid;
     border-color: @accent;
 }
 
 element selected.active {
     background-color: @bg-alt;
     text-color: @accent;
-    border: 2px solid;
+    border: 1px solid;
     border-color: @accent;
 }

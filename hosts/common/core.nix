@@ -29,7 +29,10 @@
   services.upower.enable = true;
 
   # Flatpak runtime & sandboxing support
-  services.flatpak.enable = true;
+  services.flatpak = {
+    enable = true;
+    update.auto.enable = true;
+  };
   environment.extraInit = ''
     export XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share"
   '';
@@ -85,7 +88,7 @@
   # Modern Nix Helper (nh) CLI & Generation-aware smart cleanup parameterized from vars.nix
   programs.nh = {
     enable = true;
-    flake = "/home/${vars.username}/dotfiles";
+    flake = "/home/${vars.username}/${vars.flakeDir or "Projects/nixos-config"}";
     clean = {
       enable = true;
       extraArgs = "--keep-since 7d --keep 3";
@@ -119,24 +122,8 @@
   # Docker Daemon & Virtualisation
   virtualisation.docker = {
     enable = true;
+    enableOnBoot = true;
     autoPrune.enable = true;
-  };
-
-  # Declarative OCI Containers: Portainer Community Edition (Web UI)
-  virtualisation.oci-containers = {
-    backend = "docker";
-    containers.portainer = {
-      image = "portainer/portainer-ce:latest";
-      autoStart = true;
-      ports = [
-        "9000:9000"
-        "9443:9443"
-      ];
-      volumes = [
-        "/var/run/docker.sock:/var/run/docker.sock"
-        "portainer_data:/data"
-      ];
-    };
   };
 
   # Allow unfree software

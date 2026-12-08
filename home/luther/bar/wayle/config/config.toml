@@ -1,5 +1,5 @@
-# Wayle Configuration - Illogical Impulse Style Layout & Native Notification Daemon
-# Dynamically parameterized from vars.nix
+# Wayle Configuration - Minimalist Bar Layout & Native Notification Daemon
+# Dynamically parameterized from vars.nix & Matugen
 imports = []
 
 [general]
@@ -8,8 +8,9 @@ font-mono = "@font@"
 tearing-mode = false
 
 [styling]
-scale = 1.0
+scale = 0.94
 rounding = "sm"
+theme-provider = "wayle"
 
 [styling.palette]
 bg = "@colorBg@"
@@ -24,12 +25,12 @@ green = "@colorAccent@"
 blue = "@colorAccent@"
 
 [bar]
-scale = 1.0
-inset-edge = 0.4
+scale = 0.94
+inset-edge = 0.35
 inset-ends = 0.5
-padding = 0.25
-padding-ends = 0.5
-module-gap = 0.5
+padding = 0.2
+padding-ends = 0.4
+module-gap = 0.4
 location = "top"
 exclusive = true
 layer = "top"
@@ -39,29 +40,29 @@ border-location = "none"
 border-width = 0
 rounding = "none"
 shadow = "none"
-button-variant = "icon-square"
-button-opacity = 100
-button-bg-opacity = 100
-button-icon-size = 1.0
-button-icon-padding = 1.0
-button-label-size = 1.0
-button-label-weight = "semibold"
-button-label-padding = 1.0
+button-variant = "basic"
+button-opacity = 96
+button-bg-opacity = 90
+button-icon-size = 0.92
+button-icon-padding = 0.65
+button-label-size = 0.92
+button-label-weight = "medium"
+button-label-padding = 0.75
 button-rounding = "sm"
-button-gap = 0.8
+button-gap = 0.45
 button-icon-position = "start"
 button-border-location = "all"
 button-border-width = 1
 button-group-border-location = "none"
 button-group-border-width = 1
 button-group-padding = 0.0
-button-group-module-gap = 0.25
+button-group-module-gap = 0.2
 button-group-background = "bg-elevated"
-button-group-opacity = 100
-button-group-border-color = "border-default"
+button-group-opacity = 92
+button-group-border-color = "border-subtle"
 button-group-rounding = "sm"
 dropdown-shadow = true
-dropdown-opacity = 100
+dropdown-opacity = 98
 dropdown-autohide = true
 dropdown-freeze-label = true
 
@@ -76,9 +77,9 @@ right = @rightModules@
 custom = []
 
 [modules.hyprland-workspaces]
-min-workspace-count = 10
+min-workspace-count = 5
 monitor-specific = false
-show-special = true
+show-special = false
 urgent-show = true
 urgent-mode = "workspace"
 display-mode = "label"
@@ -86,74 +87,74 @@ label-use-name = false
 numbering = "absolute"
 divider = " "
 app-icons-show = false
-icon-gap = 0.3
-workspace-padding = 0.5
-icon-size = 1.0
-label-size = 1.0
+icon-gap = 0.25
+workspace-padding = 0.45
+icon-size = 0.92
+label-size = 0.92
 active-indicator = "background"
 active-color = "accent"
-occupied-color = "fg-muted"
+occupied-color = "fg-default"
 empty-color = "fg-subtle"
-container-bg-color = "bg-surface-elevated"
-border-show = false
-border-color = "border-default"
+container-bg-color = "bg-surface"
+border-show = true
+border-color = "border-subtle"
 
 [modules.window-title]
 format = "{{ title }}"
 icon-name = "ld-app-window-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
-label-color = "fg-default"
-label-max-length = 40
-button-bg-color = "bg-surface-elevated"
+label-color = "fg-muted"
+label-max-length = 38
+button-bg-color = "bg-surface"
 left-click = ""
 
 [modules.media]
 icon-type = "application-mapped"
 format = "{{ title }} - {{ artist }}"
 icon-name = "ld-music-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
-label-max-length = 30
-button-bg-color = "bg-surface-elevated"
+label-max-length = 28
+button-bg-color = "bg-surface"
 left-click = "dropdown:media"
 
 [modules.clock]
-format = "%d.%m.%Y %H:%M"
+format = "%d.%m.%Y  %H:%M"
 icon-name = "tb-calendar-time-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
 label-max-length = 0
-button-bg-color = "bg-surface-elevated"
+button-bg-color = "bg-surface"
 left-click = "dropdown:calendar"
 right-click = "dropdown:weather"
 
 [modules.keyboard-input]
 format = "{{ alias }}"
 icon-name = "ld-keyboard-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
 label-max-length = 0
-button-bg-color = "bg-surface-elevated"
+button-bg-color = "bg-surface"
 left-click = ""
 
 [modules.keyboard-input.layout-alias-map]
@@ -172,30 +173,30 @@ disabled-icon = "ld-bluetooth-off-symbolic"
 disconnected-icon = "ld-bluetooth-symbolic"
 connected-icon = "ld-bluetooth-connected-symbolic"
 searching-icon = "ld-bluetooth-searching-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
-label-max-length = 15
-button-bg-color = "bg-surface-elevated"
+label-max-length = 12
+button-bg-color = "bg-surface"
 left-click = "dropdown:bluetooth"
 
 [modules.network]
 wifi-disabled-icon = "ld-wifi-off-symbolic"
 wifi-offline-icon = "ld-wifi-off-symbolic"
 wifi-connected-icon = "ld-wifi-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
-label-max-length = 15
-button-bg-color = "bg-surface-elevated"
+label-max-length = 14
+button-bg-color = "bg-surface"
 left-click = "dropdown:network"
 
 [modules.volume]
@@ -205,30 +206,30 @@ level-icons = [
     "ld-volume-2-symbolic",
 ]
 icon-muted = "ld-volume-x-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
 format = "{{ percent }}%"
 label-max-length = 0
-button-bg-color = "bg-surface-elevated"
+button-bg-color = "bg-surface"
 left-click = "dropdown:audio"
 middle-click = "wayle audio output-mute"
 
 [modules.battery]
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
 format = "{{ percent }}%"
 label-max-length = 0
-button-bg-color = "bg-surface-elevated"
+button-bg-color = "bg-surface"
 left-click = "dropdown:battery"
 
 [modules.hyprsunset]
@@ -237,28 +238,28 @@ temperature = 4200
 gamma = 100
 icon-off = "ld-sun-symbolic"
 icon-on = "ld-moon-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = false
-button-bg-color = "bg-surface-elevated"
+button-bg-color = "bg-surface"
 left-click = ":toggle"
 
 [modules.notifications]
 icon-name = "ld-bell-symbolic"
 icon-unread = "ld-bell-dot-symbolic"
 icon-dnd = "ld-bell-off-symbolic"
-border-show = false
-border-color = "border-default"
+border-show = true
+border-color = "border-subtle"
 icon-show = true
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+icon-color = "accent"
+icon-bg-color = "transparent"
 label-show = true
 label-color = "fg-default"
 label-max-length = 0
-button-bg-color = "bg-surface-elevated"
+button-bg-color = "bg-surface"
 left-click = "dropdown:notification"
 right-click = "wayle notify dnd"
 icon-source = "automatic"
@@ -274,10 +275,11 @@ popup-close-behavior = "dismiss"
 popup-urgency-bar = "low"
 
 [modules.dashboard]
-border-show = false
-border-color = "border-default"
-icon-color = "fg-default"
-icon-bg-color = "bg-surface-elevated"
+border-show = true
+border-color = "border-subtle"
+icon-color = "accent"
+icon-bg-color = "transparent"
+button-bg-color = "bg-surface"
 left-click = "dropdown:dashboard"
 dropdown-lock-command = "hyprlock"
 dropdown-logout-command = "hyprctl dispatch 'hl.dsp.exit()' 2>/dev/null || loginctl terminate-user $USER"

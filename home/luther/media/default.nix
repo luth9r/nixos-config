@@ -20,11 +20,12 @@
 
   home.packages = with pkgs; [
     playerctl
-    celluloid
-    vlc
     loupe
     awww
-    grimblast
+    hyprshot
+    hyprpicker
+    imagemagick
+    jq
     satty
     wf-recorder
     libnotify

@@ -7,7 +7,7 @@ let
     else
       ''["keyboard-input", "bluetooth", "network", "volume", "hyprsunset", "notifications", "dashboard"]'';
 
-  configuredConfig = pkgs.replaceVars ./config/config.toml {
+  configuredDefault = pkgs.replaceVars ./config/config.toml {
     font = vars.font;
     colorBg = vars.colorBg;
     colorSurface = vars.colorSurface;
@@ -30,6 +30,6 @@ in
     blueman
   ];
 
-  # Symlink Wayle configuration generated dynamically from vars.nix
-  xdg.configFile."wayle/config.toml".source = configuredConfig;
+  # Base Wayle configuration template (palette updated dynamically by Matugen)
+  xdg.configFile."wayle/config_default.toml".source = configuredDefault;
 }

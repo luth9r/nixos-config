@@ -17,19 +17,19 @@ configuration {
 }
 
 window {
-    height: 460px;
-    width: 520px;
-    border: 2px solid;
+    height: 440px;
+    width: 500px;
+    border: 1px solid;
     border-color: @border-col;
-    border-radius: 14px;
+    border-radius: 6px;
     background-color: @bg;
-    padding: 16px;
+    padding: 14px;
 }
 
 mainbox {
     background-color: transparent;
     children: [ inputbar, listview ];
-    spacing: 12px;
+    spacing: 10px;
 }
 
 inputbar {
@@ -37,8 +37,8 @@ inputbar {
     background-color: @bg-alt;
     border: 1px solid;
     border-color: @bg-alt;
-    border-radius: 8px;
-    padding: 10px 14px;
+    border-radius: 6px;
+    padding: 8px 12px;
 }
 
 prompt {
@@ -51,7 +51,7 @@ prompt {
 entry {
     background-color: transparent;
     text-color: @fg;
-    placeholder: "Search applications...";
+    placeholder: "Search...";
     placeholder-color: @fg-dim;
 }
 
@@ -77,13 +77,13 @@ scrollbar {
 element {
     background-color: transparent;
     text-color: @fg;
-    border-radius: 8px;
-    padding: 8px 12px;
-    spacing: 12px;
+    border-radius: 6px;
+    padding: 7px 10px;
+    spacing: 10px;
 }
 
 element-icon {
-    size: 24px;
+    size: 22px;
     background-color: transparent;
     text-color: inherit;
 }

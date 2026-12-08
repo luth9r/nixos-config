@@ -3,7 +3,20 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/
 
 local vars = require("vars")
-local colors = require("colors")
+
+local colors_ok, colors = pcall(require, "colors")
+if not colors_ok or type(colors) ~= "table" then
+    local default_ok, default_colors = pcall(require, "colors_default")
+    if default_ok and type(default_colors) == "table" then
+        colors = default_colors
+    else
+        colors = {
+            active_border_1 = "rgba(137, 180, 250, 0.95)",
+            active_border_2 = "rgba(88, 91, 112, 0.6)",
+            inactive_border = "rgba(34, 38, 52, 0.7)",
+        }
+    end
+end
 
 hl.config({
     general = {
@@ -45,6 +58,9 @@ hl.config({
         force_split = vars.dwindle_split_direction or 0,
         smart_split = vars.dwindle_smart_split or false,
         preserve_split = vars.dwindle_preserve_split ~= false,
+    },
+    cursor = {
+        no_hardware_cursors = 0,
     },
 })
 

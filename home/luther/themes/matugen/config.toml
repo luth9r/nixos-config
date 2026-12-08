@@ -1,22 +1,58 @@
 [config]
-# Global Matugen configuration
+# Global Matugen configuration — dark minimalist palette from wallpaper
 
 [templates.hyprland]
 input_path = "~/.config/matugen/templates/colors.lua"
 output_path = "~/.config/hypr/colors.lua"
 post_hook = "hyprctl reload 2>/dev/null || true"
 
+[templates.hyprlock]
+input_path = "~/.config/matugen/templates/hyprlock.conf"
+output_path = "~/.config/hypr/hyprlock.conf"
+
+[templates.sddm]
+input_path = "~/.config/matugen/templates/sddm-theme.conf"
+output_path = "~/.cache/sddm-theme.conf"
+post_hook = '''
+sh -c 'if [ -d /var/lib/sddm-theme ] && [ -w /var/lib/sddm-theme ]; then cp -f "$HOME/.cache/sddm-theme.conf" /var/lib/sddm-theme/theme.conf && chmod 0644 /var/lib/sddm-theme/theme.conf 2>/dev/null || true; fi'
+'''
+
 [templates.wayle]
 input_path = "~/.config/matugen/templates/wayle.toml"
-output_path = "~/.config/wayle/themes/matugen.toml"
+output_path = "~/.config/wayle/palette.toml"
+post_hook = '''
+sh -c 'awk "/^\[styling\.palette\]/ { print; while ((getline line < (ENVIRON[\"HOME\"] \"/.config/wayle/palette.toml\")) > 0) print line; print \"\"; in_pal=1; next } /^\[/ { in_pal=0 } !in_pal { print }" "$HOME/.config/wayle/config_default.toml" > "$HOME/.config/wayle/config.toml.tmp" && mv -f "$HOME/.config/wayle/config.toml.tmp" "$HOME/.config/wayle/config.toml" && if pgrep -x wayle >/dev/null; then pkill -x wayle; sleep 0.1; nohup wayle shell >/dev/null 2>&1 & fi'
+'''
 
 [templates.kitty]
 input_path = "~/.config/matugen/templates/colors.conf"
 output_path = "~/.config/kitty/colors.conf"
-post_hook = "kitty @ set-colors --all --configured ~/.config/kitty/colors.conf 2>/dev/null || true"
+post_hook = "pkill -USR1 -x kitty 2>/dev/null || true"
 
 [templates.rofi]
 input_path = "~/.config/matugen/templates/colors.rasi"
 output_path = "~/.config/rofi/colors.rasi"
 
+[templates.kdeglobals]
+input_path = "~/.config/matugen/templates/kdeglobals"
+output_path = "~/.config/kdeglobals"
 
+[templates.kde_colorscheme]
+input_path = "~/.config/matugen/templates/kdeglobals"
+output_path = "~/.local/share/color-schemes/Monochrome.colors"
+
+[templates.floorp]
+input_path = "~/.config/matugen/templates/floorp-colors.css"
+output_path = "~/.floorp/default/chrome/colors.css"
+
+[templates.cava]
+input_path = "~/.config/matugen/templates/cava_config"
+output_path = "~/.config/cava/config"
+post_hook = "pkill -USR1 -x cava 2>/dev/null || true"
+
+[templates.youtube_music]
+input_path = "~/.config/matugen/templates/youtube-music.css"
+output_path = "~/.config/YouTube Music/matugen.css"
+post_hook = '''
+sh -c 'for dir in "$HOME/.config/YouTube Music" "$HOME/.config/Pear Desktop"; do [ -d "$dir" ] || continue; CSS="$dir/matugen.css"; [ "$CSS" = "$HOME/.config/YouTube Music/matugen.css" ] || cp -f "$HOME/.config/YouTube Music/matugen.css" "$CSS"; CFG="$dir/config.json"; if [ ! -f "$CFG" ]; then printf "{\n  \"options\": {\n    \"themes\": [\"%s\"]\n  }\n}\n" "$CSS" > "$CFG"; elif command -v jq >/dev/null 2>&1; then jq --arg css "$CSS" ".options.themes = [$css]" "$CFG" > "$CFG.tmp" && mv -f "$CFG.tmp" "$CFG"; fi; done'
+'''
